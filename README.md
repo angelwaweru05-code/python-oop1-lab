@@ -6,6 +6,40 @@ This scenario should encompass all of the topics provided in the module. Now tha
 
 You are tasked with building two different classes to aid with representing and modeling a bookstore. First will be a book object to allow for reading an online book and the second will be a coffee object as another object carried by the store. Both objects will have several attributes and functions to be called. 
 
+## Features
+
+### Book
+
+`lib/book.py` defines a `Book` with a `title` and a `page_count`:
+
+* `page_count` is a property that only accepts integers. Assigning any other
+  type prints `page_count must be an integer` and keeps the previous value.
+* `turn_page()` prints `Flipping the page...wow, you read fast!`
+
+### Coffee
+
+`lib/coffee.py` defines a `Coffee` with a `size` and a `price`:
+
+* `size` is a property limited to `Small`, `Medium`, or `Large`. Any other value
+  prints `size must be Small, Medium, or Large` and keeps the previous value.
+* `tip()` prints `This coffee is great, here’s a tip!` and adds `1` to `price`.
+
+### Example
+
+```python
+from lib.book import Book
+from lib.coffee import Coffee
+
+book = Book("And Then There Were None", 272)
+print(book.title)       # And Then There Were None
+print(book.page_count)  # 272
+book.turn_page()        # Flipping the page...wow, you read fast!
+
+coffee = Coffee(size="Large", price=3.50)
+coffee.tip()            # This coffee is great, here’s a tip!
+print(coffee.price)     # 4.5
+```
+
 ## Tools & Resources
 
 * [GitHub Repo](https://github.com/learn-co-curriculum/python-oop1-lab)
@@ -35,22 +69,34 @@ expecting to be able to do with your classes. These tests won't force you to
 use everything that you've learned in this module- feel free to add any
 features that might be useful!
 
-Note that there are separate test files for the two classes inside the `testing`
-folder. If you'd like to run the tests separately for the two classes, you can
-specify which test file to run:
+Note that there are separate test files for the two classes inside the
+`lib/testing` folder. If you'd like to run the tests separately for the two
+classes, you can specify which test file to run:
 
 ```console
-$ pytest -x testing/book_test.py
+$ pytest -x lib/testing/book_test.py
 ```
 
 or:
 
 ```console
-$ pytest -x testing/coffee_test.py
+$ pytest -x lib/testing/coffee_test.py
 ```
 
 Remember that the optional `-x` flag makes your tests stop after the first
 failure - this setting is ideal for test-driven development!
+
+To run the whole suite:
+
+```console
+$ pytest -v
+```
+
+## Test Results
+
+All 7 tests pass:
+
+![pytest showing all 7 tests passing](docs/test_results.png)
 
 ### Task 1: Define the Problem
 
